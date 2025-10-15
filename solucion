@@ -1,0 +1,48 @@
+"""
+Proyecto: Ejemplo de herencia en POO con animales.
+Este archivo demuestra el uso de herencia, métodos y relaciones entre clases.
+Incluye ejemplos con Bird, Eagle, Parrot, Dog, Cat, Fish, Zoo, Owner y Veterinarian.
+"""
+
+import logging
+
+# Configuración básica del logger
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+
+
+# ---------------------------
+# Clase base: Bird
+# ---------------------------
+class Bird:
+    """
+    Clase base Bird representa el concepto general de un ave.
+    En POO, una clase base puede ser heredada por otras clases más específicas.
+    """
+    def __init__(self, name: str, age: int, species: str):
+        self.name = name
+        self.age = age
+        self.species = species
+        logging.info(f"Se ha creado un ave de especie {self.species} llamada {self.name} de {self.age} años.")
+
+    def sing(self):
+        logging.info(f"{self.name} está cantando.")
+        print(f"{self.name}: ¡Pío pío!")
+
+    def birthday(self):
+        self.age += 1
+        logging.info(f"{self.name} ahora tiene {self.age} años.")
+
+    def migrate(self, destination: str):
+        """
+        Método que representa la migración del ave a otro lugar.
+        """
+        print(f"{self.name}: Estoy migrando hacia {destination}.")
+
+
+# ---------------------------
+# Clase hija: Eagle (hereda de Bird)
+# ---------------------------
+class Eagle(Bird):
+    """
+    Clase Eagle hereda de Bird.
+    En POO, la herencia permite que una clase hi
